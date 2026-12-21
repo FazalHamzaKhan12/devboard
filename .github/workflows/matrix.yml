@@ -15,12 +15,17 @@ jobs:
           uses: actions/setup-go@v6
           with:
             go-version: ${{ matrix.go }}
-            cache-dependency-path: go.sum
-        
-        - name: Run Go Formatter
-          run: go fmt
+            go-version-file: 'backend/go.mod'
+            cache-dependency-path: 'backend/go.sum'
+
+        - name: Install Go Packages
+          run: go mod download
           working-directory: backend
 
         - name: Run Go Vet
           run: go vet
           working-directory: backend
+
+        - name: Run Tests
+          run: go test
+          working-directory: backend          
