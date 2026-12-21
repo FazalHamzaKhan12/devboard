@@ -58,16 +58,11 @@ jobs:
       - name: Setup Go For backend
         uses: actions/setup-go@v6
         with:
-          go-version: '1.23'
           go-version-file: 'backend/go.mod'
           cache-dependency-path: 'backend/go.sum'
 
       - name: Install Go Packages
-        run: go mod tidy
-        working-directory: backend
-
-      - name: Run Go Formatter
-        run: go fmt
+        run: go mod download
         working-directory: backend
         
       - name: Run Linter for Go
