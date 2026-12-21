@@ -24,6 +24,21 @@ export function DashboardPage() {
 
   return (
     <div className="relative max-w-6xl mx-auto px-6 py-8 space-y-7">
+      {/* CI/CD deployment verification banner */}
+      <div className="rounded-xl bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 p-5 text-white shadow-lg flex items-center justify-between gap-4">
+        <div>
+          <p className="font-mono text-xs uppercase tracking-widest text-white/80">
+            CI/CD Pipeline Live Update
+          </p>
+          <h2 className="text-xl font-bold mt-1">
+            New Dashboard Version Deployed Successfully!
+          </h2>
+        </div>
+        <span className="rounded-full bg-white/20 px-3.5 py-1.5 font-mono text-xs font-semibold">
+          v2.0 LIVE
+        </span>
+      </div>
+
       {/* page header */}
       <header className="flex items-end justify-between gap-4 db-rise">
         <div>
@@ -33,9 +48,11 @@ export function DashboardPage() {
               Zama Work overview Dase daa
             </span>
           </div>
-          <h1 className="text-[30px] font-semibold leading-none tracking-[-0.6px]">Good to see you, Fazal Hamza Khan.</h1>
+          <h1 className="text-[30px] font-semibold leading-none tracking-[-0.6px]">
+            Welcome back, Fazal Hamza Khan!
+          </h1>
           <p className="text-[14px] text-ink-600 dark:text-ink-400 mt-2">
-            Here's where your work stands today.
+            Your updated DevBoard dashboard is live and running.
           </p>
         </div>
         {firstId && (
