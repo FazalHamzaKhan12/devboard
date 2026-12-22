@@ -1,0 +1,44 @@
+# goal - i have to do SAST For my code
+
+name: Code Quality Practice
+
+on:
+  workflow_call: # you can call this workflow before/after any other workflow
+
+jobs:
+  code-quailty:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Setup Nodejs
+        uses: actions/setup-node@v6
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: 'frontend/package-lock.json'
+
+      - name: Install npm Packages
+        run: npm ci
+        working-directory: frontend
+
+      - name: Run Linter for Node.js
+        run: npm run lint
+        working-directory: frontend
+
+      - name: Setup Go For backend
+        uses: actions/setup-go@v6
+        with:
+          go-version-file: 'backend/go.mod'
+          cache-dependency-path: 'backend/go.sum'
+
+      - name: Install Go Packages
+        run: go mod download
+        working-directory: backend
+
+      - name: Run Linter for Go
+        run: go vet
+        working-directory: backend
+    

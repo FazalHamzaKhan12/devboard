@@ -1,13 +1,8 @@
 name: CI Pipeline
 
 on:
-  push:
-    paths:
-      - '**'
-      - '!.github/workflows/**'
-    branches:
-      - feat/martix-docker-build
-
+  workflow_dispatch:
+    
 jobs: 
   lint-frontend:
     runs-on: ubuntu-latest
