@@ -20,3 +20,22 @@ jobs:
               uses: hadolint/hadolint-action@v3.1.0
               with:
                   dockerfile: ${{ matrix.file }}/Dockerfile
+            - name: Docker Setup [Login]
+              uses: docker/login-action@v4
+              with:
+                  username: ${{ vars.DOCKERHUB_USERNAME }}
+                  password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+            - name: Docker Build ${{ matrix.file }}
+              run: docker build -t ${{ vars.DOCKERHUB_USERNAME }}/devboard-${{ matrix.file }}:latest .
+              working-directory: ${{ matrix.file }}
+
+            - name: Run Trivy vuln scanner
+              uses: aquasecurity/trivy-action@v0.36.0
+              with:
+                  image-ref: ${{ vars.DOCKERHUB_USERNAME }}/devboard-${{ matrix.file }}:latest
+                  format: "table"
+                  exit-code: 1
+                  ignore-unfixed: true
+                  vuln-type: "os,library"
+                  severity: "CRITICAL,HIGH"
