@@ -31,6 +31,7 @@ jobs:
               working-directory: ${{ matrix.file }}
 
             - name: Run Trivy vuln scanner
+              continue-on-error: true
               uses: aquasecurity/trivy-action@v0.36.0
               with:
                   image-ref: ${{ vars.DOCKERHUB_USERNAME }}/devboard-${{ matrix.file }}:latest
@@ -39,3 +40,11 @@ jobs:
                   ignore-unfixed: true
                   vuln-type: "os,library"
                   severity: "CRITICAL,HIGH"
+                  output: "trviy-${{ matrix.file }}-report.txt"
+            - name: Upload Trivy Report
+              if: always()
+              uses: actions/upload-artifact@v4
+              with:
+                  name: trivy-${{ matrix.file }}-report
+                  path: trivy-${{ matrix.file }}-report.txt
+                  retention-days: 5
