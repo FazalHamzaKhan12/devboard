@@ -31,8 +31,8 @@ jobs:
               working-directory: ${{ matrix.file }}
 
             - name: Run Trivy vuln scanner
-              continue-on-error: true
               uses: aquasecurity/trivy-action@v0.36.0
+              continue-on-error: true
               with:
                   image-ref: ${{ vars.DOCKERHUB_USERNAME }}/devboard-${{ matrix.file }}:latest
                   format: "table"
