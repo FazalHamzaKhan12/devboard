@@ -35,7 +35,7 @@ jobs:
               uses: actions/upload-artifact@v4
               with:
                   name: frontend-report
-                  path: reports/frontend-report.txt
+                  path: frontend/frontend-report.txt
                   retention-days: 5
 
     Backned-dependency-check:
@@ -61,5 +61,5 @@ jobs:
               uses: actions/upload-artifact@v4
               with:
                   name: backend-report
-                  path: reports/backend-report.txt
+                  path: backend/backend-report.txt
                   retention-days: 5
