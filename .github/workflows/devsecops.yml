@@ -17,3 +17,4 @@ jobs:
 
   docker-scan:
     uses: ./.github/workflows/docker-scan-pr.yml
+    secrets: inherit
