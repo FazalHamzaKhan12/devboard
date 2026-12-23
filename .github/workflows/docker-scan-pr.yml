@@ -1,0 +1,22 @@
+#goals - Ensure  the docker files and Docker images are security Tested
+
+name: Docker Scan
+
+on:
+    workflow_call:
+
+jobs:
+    docker-file-lint-and-scannning:
+        runs-on: ubuntu-latest
+        strategy:
+            fail-fast: false
+            matrix:
+                file: [frontend, backend]
+        steps:
+            - name: Code Checkout
+              uses: actions/checkout@v7
+
+            - name: ${{ matrix.file }} Dockerfile Lint
+              uses: hadolint/hadolint-action@v3.1.0
+              with:
+                  dockerfile: ${{ matrix.file }}/Dockerfile
