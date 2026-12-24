@@ -12,6 +12,9 @@ jobs:
   secret-scaning:
     uses: ./.github/workflows/secret-scanning-pr.yml
 
+  code-test:
+    uses: ./.github/workflows/code-test.yml
+
   dependency-scaning:
     uses: ./.github/workflows/dependency-scan-pr.yml
 
@@ -22,4 +25,22 @@ jobs:
   # SonarQube:
   sonar-qube:
     uses: ./.github/workflows/sonar-scan-pr.yml
+    secrets: inherit
+
+  ci-pipeline:
+    uses: ./.github/workflows/ci.yml
+    secrets: inherit
+    needs:
+      [
+        code-quality,
+        secret-scaning,
+        code-test,
+        dependency-scaning,
+        docker-scan,
+        sonar-qube,
+      ]
+
+  deploy-cd:
+    needs: [ci-pipeline]
+    uses: ./.github/workflows/cd.yml
     secrets: inherit
