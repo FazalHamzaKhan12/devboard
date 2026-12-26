@@ -4,7 +4,7 @@ import { Topbar } from './Topbar';
 
 export function AppShell() {
   return (
-    <div className="h-full flex bg-ink-50 dark:bg-[#18181b]">
+    <div className="h-full flex bg-ink-50 dark:bg-[#0B1120]">
       <Sidebar />
       <main className="flex-1 flex flex-col min-w-0 relative">
         <Topbar />

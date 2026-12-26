@@ -1,18 +1,25 @@
-// 2x2 grid of rounded squares at varying opacities, with the "DevBoard" wordmark.
-// Sized per brand kit: 36px icon + 20px wordmark default, 26px + 15px compact.
+// TaskOps geometric checkmark emblem + wordmark.
 
 export function Logo({ compact = false, iconOnly = false }) {
   const iconSize = compact ? 26 : 36;
   const wordmarkSize = compact ? 15 : 20;
   const inner = (
     <svg width={iconSize} height={iconSize} viewBox="0 0 32 32" aria-hidden="true">
-      <rect width="32" height="32" rx="8" fill="#7F77DD" />
-      <g fill="#ffffff">
-        <rect x="6"  y="6"  width="9" height="9" rx="2" fillOpacity="0.95" />
-        <rect x="17" y="6"  width="9" height="9" rx="2" fillOpacity="0.6" />
-        <rect x="6"  y="17" width="9" height="9" rx="2" fillOpacity="0.6" />
-        <rect x="17" y="17" width="9" height="9" rx="2" fillOpacity="0.35" />
-      </g>
+      <defs>
+        <linearGradient id="taskops-logo-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#14B8A6" />
+          <stop offset="100%" stopColor="#0284C7" />
+        </linearGradient>
+      </defs>
+      <rect width="32" height="32" rx="9" fill="url(#taskops-logo-grad)" />
+      <path
+        d="M9.5 16.5L14 21L22.5 11.5"
+        fill="none"
+        stroke="#ffffff"
+        strokeWidth="3"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </svg>
   );
   if (iconOnly) return inner;
@@ -21,10 +28,10 @@ export function Logo({ compact = false, iconOnly = false }) {
       {inner}
       <span
         style={{ fontSize: wordmarkSize, letterSpacing: '-0.4px' }}
-        className="font-semibold leading-none"
+        className="font-bold leading-none"
       >
-        <span className="text-ink-950 dark:text-white">Dev</span>
-        <span style={{ color: '#7F77DD' }}>Board</span>
+        <span className="text-ink-950 dark:text-white">Task</span>
+        <span className="text-accent">Ops</span>
       </span>
     </div>
   );

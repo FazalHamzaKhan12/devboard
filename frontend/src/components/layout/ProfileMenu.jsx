@@ -6,7 +6,7 @@ import {
 import { Avatar } from '../ui/Avatar';
 
 // No auth on the fundamentals branch — the profile shows a static demo user.
-const DEMO_USER = { name: 'Alice Dev', email: 'alice@devboard.local' };
+const DEMO_USER = { name: 'Fazal Hamza Khan', email: 'fazal@taskops.local' };
 
 /**
  * Right-cluster profile dropdown.
@@ -54,7 +54,7 @@ export function ProfileMenu() {
         <span className="relative">
           <Avatar name={user.name} size={26} />
           {/* online dot */}
-          <span className="absolute -bottom-0.5 -right-0.5 h-2 w-2 rounded-full bg-success ring-2 ring-white dark:ring-[#1c1c1f]" />
+          <span className="absolute -bottom-0.5 -right-0.5 h-2 w-2 rounded-full bg-success ring-2 ring-white dark:ring-[#0F172A]" />
         </span>
         <IconChevronDown
           size={13}
@@ -68,8 +68,8 @@ export function ProfileMenu() {
           role="menu"
           data-testid="profile-menu"
           className="absolute right-0 top-full mt-1.5 w-64 z-40
-            rounded-card border border-ink-100 dark:border-white/10
-            bg-white dark:bg-[#1c1c1f]
+            rounded-card border border-ink-100 dark:border-slate-800
+            bg-white dark:bg-[#111827]
             shadow-[0_10px_40px_-12px_rgba(0,0,0,0.18)] dark:shadow-[0_10px_40px_-12px_rgba(0,0,0,0.6)]
             overflow-hidden"
         >
@@ -98,7 +98,7 @@ export function ProfileMenu() {
             <MenuItem
               icon={IconExternalLink}
               label="GitHub repo"
-              onClick={() => { setOpen(false); window.open('https://github.com/LondheShubham153/devboard', '_blank'); }}
+              onClick={() => { setOpen(false); window.open('https://github.com/FazalHamzaKhan12/taskops', '_blank'); }}
             />
             <div className="my-1 h-px bg-ink-100 dark:bg-white/10" />
             <MenuItem

@@ -97,7 +97,7 @@ export function CommandBar() {
           border border-ink-100 dark:border-white/10
           bg-ink-50/70 dark:bg-white/[0.04]
           hover:bg-ink-50 dark:hover:bg-white/[0.06]
-          focus-within:bg-white dark:focus-within:bg-[#1c1c1f]
+          focus-within:bg-white dark:focus-within:bg-[#111827]
           focus-within:border-accent/60 focus-within:shadow-focus`}
       >
         <IconSearch size={14} stroke={1.7} className="text-ink-400 shrink-0" />

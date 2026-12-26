@@ -33,116 +33,116 @@ export function DashboardPage() {
 
   return (
     <div className="relative max-w-6xl mx-auto px-6 py-8 space-y-7">
-          {/* DevSecOps CI/CD live showcase banner */}
-          <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-slate-900 via-emerald-950 to-teal-900 border border-emerald-500/30 p-6 text-white shadow-xl">
-            <div
-              aria-hidden
-              className="pointer-events-none absolute -top-20 -right-20 h-64 w-64 rounded-full bg-emerald-400/20 blur-3xl"
-            />
-            <div className="relative flex flex-wrap items-start justify-between gap-4">
-              <div>
-                <div className="inline-flex items-center gap-2 rounded-full bg-emerald-500/20 border border-emerald-400/30 px-3 py-1 font-mono text-[11px] uppercase tracking-widest text-emerald-300">
-                  <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-                  Automated DevSecOps CI/CD Live
-                </div>
-                <h2 className="text-2xl font-bold tracking-tight mt-3">
-                  Shipped via Full DevSecOps Pipeline
-                </h2>
-                <p className="text-sm text-emerald-100/80 mt-1 max-w-xl">
-                  Every push is automatically linted, tested, secret-scanned, container-scanned, and deployed to AWS EC2.
-                </p>
-              </div>
-              <span className="rounded-xl bg-white/10 backdrop-blur border border-white/15 px-4 py-2 font-mono text-xs font-semibold text-emerald-200">
-                DEVSECOPS v4.0
-              </span>
+      {/* TaskOps DevSecOps live command banner */}
+      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#0F172A] via-[#0F2937] to-[#115E59] border border-teal-500/30 p-6 text-white shadow-xl">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -top-20 -right-20 h-64 w-64 rounded-full bg-teal-400/20 blur-3xl"
+        />
+        <div className="relative flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <div className="inline-flex items-center gap-2 rounded-full bg-teal-500/20 border border-teal-400/30 px-3 py-1 font-mono text-[11px] uppercase tracking-widest text-teal-300">
+              <span className="h-2 w-2 rounded-full bg-teal-400 animate-pulse" />
+              TaskOps • DevSecOps Pipeline Live
             </div>
-
-            <div className="relative mt-5 flex flex-wrap gap-2">
-              {DEVSECOPS_GATES.map((gate) => (
-                <span
-                  key={gate}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-white/10 border border-white/10 px-3 py-1.5 font-mono text-[11px] text-emerald-100"
-                >
-                  <IconCircleCheck size={13} stroke={2} className="text-emerald-400" />
-                  {gate}
-                </span>
-              ))}
-            </div>
+            <h2 className="text-2xl font-bold tracking-tight mt-3">
+              TaskOps Command Center
+            </h2>
+            <p className="text-sm text-slate-200/80 mt-1 max-w-xl">
+              Automated GitHub Actions CI/CD — every commit is linted, tested, secret-scanned, container-scanned, and shipped to AWS EC2.
+            </p>
           </div>
-
-          {/* page header */}
-          <header className="flex items-end justify-between gap-4 db-rise">
-            <div>
-              <div className="flex items-center gap-2 mb-1.5">
-                <span className="h-1.5 w-1.5 rounded-full bg-success" />
-                <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-400">
-                  DEVBOARD • PRODUCTION
-                </span>
-              </div>
-              <h1 className="text-[30px] font-semibold leading-none tracking-[-0.6px]">
-                Welcome back, Fazal Hamza Khan!
-              </h1>
-              <p className="text-[14px] text-ink-600 dark:text-ink-400 mt-2">
-                All security gates passed — your latest DevBoard release is live.
-              </p>
-            </div>
-            {firstId && (
-              <Link to={`/projects/${firstId}`}>
-                <Button variant="secondary">
-                  View project <IconArrowRight size={14} />
-                </Button>
-              </Link>
-            )}
-          </header>
-
-          {/* hero progress strip + chip stats */}
-          <section className="db-rise db-rise-1 grid gap-3 lg:grid-cols-[2fr_3fr]">
-            <HeroProgress done={done} total={total} pct={pct} />
-            <div className="grid grid-cols-3 gap-3">
-              <ChipStat label="In progress" value={counts.in_progress || 0} icon={IconClock} tone="accent" />
-              <ChipStat label="Blocked" value={counts.blocked || 0} icon={IconAlertCircle} tone="danger" />
-              <ChipStat label="To do" value={counts.todo || 0} icon={IconCheck} tone="neutral" />
-            </div>
-          </section>
-
-          <section className="db-rise db-rise-2 grid lg:grid-cols-5 gap-3">
-            <ProjectsPanel projects={projects} className="lg:col-span-2" />
-            <RecentTasksPanel tasks={tasks} className="lg:col-span-3" />
-          </section>
+          <span className="rounded-xl bg-white/10 backdrop-blur border border-white/15 px-4 py-2 font-mono text-xs font-semibold text-teal-200">
+            TASKOPS v2.0
+          </span>
         </div>
-        );
-}
 
-        function HeroProgress({done, total, pct}) {
-  return (
-        <div className="relative overflow-hidden rounded-lg border border-ink-100/80 dark:border-white/10
-      bg-white dark:bg-[#1c1c1f] p-5">
-          {/* radial accent in the corner */}
-          <div
-            aria-hidden
-            className="absolute -top-12 -right-10 h-44 w-44 rounded-full
-                   bg-[radial-gradient(closest-side,rgba(127,119,221,0.18),transparent_70%)]"
-          />
-          <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.08em] font-medium text-ink-400">
-            <IconActivity size={12} stroke={2} /> Project velocity
-          </div>
-          <div className="mt-3 flex items-baseline gap-2.5">
-            <span className="text-[44px] font-semibold leading-none tracking-[-1px]">{done}</span>
-            <span className="text-[20px] text-ink-400 font-medium">/ {total}</span>
-            <span className="ml-2 db-chip bg-success-bg text-[#3B6D11]">
-              <IconCircleCheck size={11} stroke={2} /> {pct}%
+        <div className="relative mt-5 flex flex-wrap gap-2">
+          {DEVSECOPS_GATES.map((gate) => (
+            <span
+              key={gate}
+              className="inline-flex items-center gap-1.5 rounded-lg bg-white/10 border border-white/10 px-3 py-1.5 font-mono text-[11px] text-teal-100"
+            >
+              <IconCircleCheck size={13} stroke={2} className="text-teal-400" />
+              {gate}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      {/* page header */}
+      <header className="flex items-end justify-between gap-4 db-rise">
+        <div>
+          <div className="flex items-center gap-2 mb-1.5">
+            <span className="h-1.5 w-1.5 rounded-full bg-success" />
+            <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-400">
+              TASKOPS • PRODUCTION
             </span>
           </div>
-          <p className="mt-1 text-[13px] text-ink-600 dark:text-ink-400">
-            tasks completed in <span className="font-mono">DevBoard MVP</span>
+          <h1 className="text-[30px] font-bold leading-none tracking-[-0.6px]">
+            Welcome back, Fazal Hamza Khan!
+          </h1>
+          <p className="text-[14px] text-ink-600 dark:text-ink-400 mt-2">
+            All security gates passed — your TaskOps workspace is live.
           </p>
+        </div>
+        {firstId && (
+          <Link to={`/projects/${firstId}`}>
+            <Button variant="secondary">
+              View project <IconArrowRight size={14} />
+            </Button>
+          </Link>
+        )}
+      </header>
 
-          {/* progress bar */}
-          <div className="mt-4 h-1.5 w-full rounded-full bg-ink-100 dark:bg-white/10 overflow-hidden">
-            <div
-              className="h-full bg-accent transition-all"
-              style={{ width: `${pct}%` }}
-            />
+      {/* hero progress strip + chip stats */}
+      <section className="db-rise db-rise-1 grid gap-3 lg:grid-cols-[2fr_3fr]">
+        <HeroProgress done={done} total={total} pct={pct} />
+        <div className="grid grid-cols-3 gap-3">
+          <ChipStat label="In progress" value={counts.in_progress || 0} icon={IconClock} tone="accent" />
+          <ChipStat label="Blocked" value={counts.blocked || 0} icon={IconAlertCircle} tone="danger" />
+          <ChipStat label="To do" value={counts.todo || 0} icon={IconCheck} tone="neutral" />
+        </div>
+      </section>
+
+      <section className="db-rise db-rise-2 grid lg:grid-cols-5 gap-3">
+        <ProjectsPanel projects={projects} className="lg:col-span-2" />
+        <RecentTasksPanel tasks={tasks} className="lg:col-span-3" />
+      </section>
+    </div>
+  );
+}
+
+function HeroProgress({ done, total, pct }) {
+  return (
+    <div className="relative overflow-hidden rounded-lg border border-ink-100/80 dark:border-slate-800
+      bg-white dark:bg-[#111827] p-5">
+      {/* radial accent in the corner */}
+      <div
+        aria-hidden
+        className="absolute -top-12 -right-10 h-44 w-44 rounded-full
+                   bg-[radial-gradient(closest-side,rgba(20,184,166,0.22),transparent_70%)]"
+      />
+      <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.08em] font-medium text-ink-400">
+        <IconActivity size={12} stroke={2} /> Sprint velocity
+      </div>
+      <div className="mt-3 flex items-baseline gap-2.5">
+        <span className="text-[44px] font-bold leading-none tracking-[-1px]">{done}</span>
+        <span className="text-[20px] text-ink-400 font-medium">/ {total}</span>
+        <span className="ml-2 db-chip bg-success-bg text-[#065F46]">
+          <IconCircleCheck size={11} stroke={2} /> {pct}%
+        </span>
+      </div>
+      <p className="mt-1 text-[13px] text-ink-600 dark:text-ink-400">
+        tasks completed in <span className="font-mono">TaskOps Workspace</span>
+      </p>
+
+      {/* progress bar */}
+      <div className="mt-4 h-1.5 w-full rounded-full bg-ink-100 dark:bg-white/10 overflow-hidden">
+        <div
+          className="h-full bg-accent transition-all"
+          style={{ width: `${pct}%` }}
+        />
           </div>
         </div>
         );

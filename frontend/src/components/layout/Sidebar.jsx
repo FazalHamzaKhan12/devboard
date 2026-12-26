@@ -21,12 +21,15 @@ const SOON = [
 export function Sidebar() {
   const { data } = useProjects();
   const projects = data?.projects || [];
-  const syncedAt = useMemo(() => new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }), [data]);
+  const syncedAt = useMemo(
+    () => new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+    [],
+  );
 
   return (
-    <aside className="w-[228px] shrink-0 border-r border-ink-100 dark:border-white/10
-                      bg-white dark:bg-[#1c1c1f] flex flex-col">
-      <div className="h-14 flex items-center px-4 border-b border-ink-100 dark:border-white/10">
+    <aside className="w-[232px] shrink-0 border-r border-ink-100 dark:border-slate-800
+                      bg-white dark:bg-[#0F172A] flex flex-col">
+      <div className="h-14 flex items-center px-4 border-b border-ink-100 dark:border-slate-800">
         <Logo compact />
       </div>
 
@@ -69,13 +72,13 @@ export function Sidebar() {
         </Section>
       </nav>
 
-      <div className="px-3 py-2.5 border-t border-ink-100 dark:border-white/10
+      <div className="px-3 py-2.5 border-t border-ink-100 dark:border-slate-800
         flex items-center justify-between text-[10px] font-mono text-ink-400">
         <span className="inline-flex items-center gap-1.5">
           <span className="h-1.5 w-1.5 rounded-full bg-success animate-pulse" />
           synced {syncedAt}
         </span>
-        <span>v1.0.0</span>
+        <span className="text-accent">TaskOps v2.0</span>
       </div>
     </aside>
   );

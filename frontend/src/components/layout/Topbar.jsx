@@ -16,8 +16,8 @@ import { useProjects } from '../../hooks/useTasks';
  */
 export function Topbar() {
   return (
-    <header className="h-14 px-4 flex items-center gap-4 border-b border-ink-100/80 dark:border-white/10
-                       bg-white/85 dark:bg-[#1c1c1f]/85 backdrop-blur-md sticky top-0 z-20">
+    <header className="h-14 px-4 flex items-center gap-4 border-b border-ink-100/80 dark:border-slate-800
+                       bg-white/85 dark:bg-[#0F172A]/85 backdrop-blur-md sticky top-0 z-20">
       {/* LEFT: breadcrumb */}
       <div className="hidden md:flex items-center min-w-0 flex-1">
         <Breadcrumb />
@@ -50,9 +50,9 @@ function Breadcrumb() {
     <nav className="flex items-center gap-1.5 text-[13px] min-w-0">
       <Link
         to="/"
-        className="font-medium text-ink-950 dark:text-white hover:text-accent transition shrink-0"
+        className="font-semibold text-ink-950 dark:text-white hover:text-accent transition shrink-0"
       >
-        DevBoard
+        TaskOps
       </Link>
       {onRoot && (
         <>

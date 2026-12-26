@@ -11,7 +11,7 @@ import { TaskCreateModal } from '../components/tasks/TaskCreateModal';
 import { KanbanBoard } from '../components/tasks/KanbanBoard';
 
 const STATUSES = ['all', 'todo', 'in_progress', 'blocked', 'done'];
-const VIEW_KEY = 'devboard.view';
+const VIEW_KEY = 'taskops.view';
 
 export function ProjectPage() {
   const { id } = useParams();
@@ -42,8 +42,8 @@ export function ProjectPage() {
             </span>
             {source && <SourceBadge source={source} />}
           </div>
-          <h1 className="text-[26px] font-semibold leading-none tracking-[-0.5px]">
-            DevBoard MVP
+          <h1 className="text-[26px] font-bold leading-none tracking-[-0.5px]">
+            TaskOps Workspace
           </h1>
           <p className="text-[13.5px] text-ink-600 dark:text-ink-400 mt-1.5">
             {allTasks.length} tasks · ship the v1
@@ -137,7 +137,7 @@ function SegmentedToggle({ value, onChange, options }) {
             onClick={() => onChange(opt.v)}
             className={`inline-flex items-center gap-1.5 px-2.5 h-7 rounded text-[12px] font-medium transition
               ${active
-                ? 'bg-white dark:bg-[#1c1c1f] text-ink-950 dark:text-white shadow-[0_1px_0_0_rgba(0,0,0,0.04)]'
+                ? 'bg-white dark:bg-[#111827] text-ink-950 dark:text-white shadow-[0_1px_0_0_rgba(0,0,0,0.04)]'
                 : 'text-ink-600 dark:text-ink-400 hover:text-ink-950 dark:hover:text-white'}`}
           >
             <opt.icon size={13} stroke={1.7} /> {opt.label}
