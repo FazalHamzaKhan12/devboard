@@ -7,8 +7,10 @@ jobs:
     docker-scan:
         runs-on: ubuntu-latest
         strategy:
+            fail-fast: false
             matrix:
                 folder: [frontend, backend]
+
         steps:
             - name: Checkout code
               uses: actions/checkout@v4
