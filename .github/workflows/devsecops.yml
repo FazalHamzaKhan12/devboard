@@ -11,5 +11,8 @@ jobs:
   linting:
     uses: ./.github/workflows/linter.yml
 
-  Gitleak:
+  gitleak:
     uses: ./.github/workflows/gitleaks-secret-scan.yml
+
+  code-testing:
+    uses: ./.github/workflows/code-test.yml
