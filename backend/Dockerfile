@@ -19,9 +19,9 @@ WORKDIR /app
 # Run as a non-root user.
 RUN adduser -D -u 10001 app
 
-COPY --from=builder --chown=app:app /app/taskops-backend ./taskops-backend
+COPY --from=builder --chown=10001:10001 /app/taskops-backend ./taskops-backend
 
-USER app
+USER 10001
 
 EXPOSE 8080
 ENTRYPOINT ["./taskops-backend"]
