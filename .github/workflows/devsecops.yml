@@ -16,3 +16,6 @@ jobs:
 
   code-testing:
     uses: ./.github/workflows/code-test.yml
+
+  dependency-audit:
+    uses: ./.github/workflows/dependency-audit.yml
