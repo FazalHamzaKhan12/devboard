@@ -6,6 +6,9 @@ on:
 jobs:
     frontend-audit:
         runs-on: ubuntu-latest
+        strategy:
+            matrix:
+                folder: [frontend, backend]
         steps:
             - name: Code Checkout
               uses: actions/checkout@v7
@@ -21,25 +24,11 @@ jobs:
               run: npm ci
               working-directory: ./frontend
 
-            - name: Audit Code
-              working-directory: frontend
+            - name: ${{ matrix.folder }} Audit Code
+              working-directory: ${{ matrix.folder }}
               run: |
                   mkdir -p ../reports
                   npm audit > ../reports/frontend-report.txt || true
-
-            - name: Upload artifacts
-              if: always()
-              uses: actions/upload-artifact@v7
-              with:
-                  name: reports
-                  path: reports/frontend-report.txt
-                  retention-days: 5
-
-    backend-audit:
-        runs-on: ubuntu-latest
-        steps:
-            - name: Code Checkout
-              uses: actions/checkout@v7
 
             - name: Set-up Go
               uses: actions/setup-go@v7
@@ -53,7 +42,6 @@ jobs:
             - name: Backend Audit Code
               working-directory: backend
               run: |
-                  mkdir -p ../reports
                   go install golang.org/x/vuln/cmd/govulncheck@v1.1.4
                   govulncheck ./... > ../reports/backend-report.txt || true
 
@@ -62,5 +50,5 @@ jobs:
               uses: actions/upload-artifact@v7
               with:
                   name: reports
-                  path: reports/backend-report.txt
+                  path: reports/${{ matrix.folder }}-report.txt
                   retention-days: 5
