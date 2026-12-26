@@ -4,7 +4,7 @@ on:
     workflow_call:
 
 jobs:
-    hadolint-scan:
+    docker-scan:
         runs-on: ubuntu-latest
         strategy:
             matrix:
@@ -24,7 +24,7 @@ jobs:
 
             - uses: aquasecurity/trivy-action@v0.36.0
               with:
-                  image-ref: "taskops-${{ matrix.folder }}:"
+                  image-ref: "${{ vars.DOCKERHUB_USERNAME }}/taskops-${{ matrix.folder }}:latest"
                   severity: "CRITICAL,HIGH"
                   exit-code: "1"
                   ignore-unfixed: true
