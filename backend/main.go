@@ -49,7 +49,7 @@ func main() {
 	var err error
 	db, err = sql.Open("postgres", dsn)
 	if err != nil {
-		log.Fatalf("[backend] FATAL open db: %v", err)
+		og.Fatalf("[backend] FATAL open db: %v", err)
 	}
 	db.SetMaxOpenConns(10)
 
