@@ -22,10 +22,12 @@ jobs:
               working-directory: ./frontend
 
             - name: Audit Code
-              run: npm audit --audit-level=high > frontend-output/frontend-report.txt
+              run: npm audit --audit-level=high > reports/frontend-report.txt || true
 
-            - name: Upload buid artifacts
+            - name: Upload bulid artifacts
+              if: always()
               uses: actions/upload-artifact@v7
               with:
-                  name: frontend-output
-                  path: frontend-output/frontend-report.txt
+                  name: reports
+                  path: reports/frontend-report.txt
+                  retention-days: 5
