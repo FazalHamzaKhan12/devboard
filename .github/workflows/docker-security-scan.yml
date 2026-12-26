@@ -1,0 +1,19 @@
+name: Container Security Scan (Hadolint & Trivy)
+
+on:
+    workflow_call:
+
+jobs:
+    hadolint-scan:
+        runs-on: ubuntu-latest
+        strategy:
+            matrix:
+                folder: [frontend, backend]
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@v4
+
+            - name: Run Hadolint
+              uses: hadolint/hadolint-action@v3.5.0
+              with:
+                  dockerfile: ${{ matrix.folder }}/Dockerfile
