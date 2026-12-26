@@ -101,7 +101,7 @@ export function DashboardPage() {
         <div className="grid grid-cols-3 gap-3">
           <ChipStat label="In progress" value={counts.in_progress || 0} icon={IconClock} tone="accent" />
           <ChipStat label="Blocked" value={counts.blocked || 0} icon={IconAlertCircle} tone="danger" />
-          label="To do" value={counts.todo || 0} icon={IconCheck} tone="neutral" />
+          <ChipStat label="To do" value={counts.todo || 0} icon={IconCheck} tone="neutral" />
         </div>
       </section>
 
