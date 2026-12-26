@@ -10,3 +10,6 @@ on:
 jobs:
   linting:
     uses: ./.github/workflows/linter.yml
+
+  Gitleak:
+    uses: ./.github/workflows/gitleaks-secret-scan.yml
