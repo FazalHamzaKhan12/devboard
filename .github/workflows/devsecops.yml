@@ -1,0 +1,12 @@
+# adding the devsecops pipeline and then in the last adding cd
+
+name: DevSecOps Pipeline
+
+on:
+  push:
+    branches:
+      - github-actions
+
+jobs:
+  linting:
+    uses: ./.github/workflows/linter.yml
