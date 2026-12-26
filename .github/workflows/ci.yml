@@ -47,8 +47,8 @@ jobs:
         run: |
           test -z "$(gofmt -l .)"
           go vet ./...
-        working-directory: ./backend
+        working-directory: backend
 
       - name: Run Test For Backend
         run: go test -v -race ./...
-        working-directory: ./backend
+        working-directory: backend
